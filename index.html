@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroPlan AI | Intelligent Trip Assistant</title>
+    <meta name="description" content="AeroPlan AI - Your smart travel planning assistant for perfect itineraries and budget management.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-paper-plane"></i></div>
+                <span>AeroPlan AI</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fas fa-map-marked-alt"></i> My Trips</a>
+                <a href="#" class="nav-item"><i class="fas fa-wallet"></i> Budget Tracker</a>
+                <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <span class="user-name">Guest Traveler</span>
+                    <span class="user-status">Free Account</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search your destinations...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon"><i class="far fa-bell"></i></button>
+                    <button class="btn-primary"><i class="fas fa-plus"></i> New Trip</button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Input Section -->
+                <section class="card planner-input-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-wand-magic-sparkles"></i> AI Trip Planner</h2>
+                        <p>Tell us your preferences and let our agents do the rest.</p>
+                    </div>
+                    <form id="plannerForm" class="planner-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="destination">Destination</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-location-dot"></i>
+                                    <input type="text" id="destination" placeholder="e.g. Paris, Tokyo, London" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="duration">Duration (Days)</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <input type="number" id="duration" min="1" max="30" value="3" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budget">Total Budget ($)</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <input type="number" id="budget" placeholder="e.g. 1500" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="travelType">Travel Style</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-suitcase-rolling"></i>
+                                    <select id="travelType">
+                                        <option value="budget">Budget (Eco-friendly)</option>
+                                        <option value="luxury">Luxury (Premium)</option>
+                                        <option value="adventure">Adventure (Active)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-generate" id="generateBtn">
+                            <span class="btn-text">Generate Itinerary</span>
+                            <span class="btn-loader"><i class="fas fa-circle-notch fa-spin"></i></span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Processing Agent Status -->
+                <section class="agent-status-section" id="agentStatusSection">
+                    <div class="agent-pills">
+                        <div class="agent-pill" id="agent-input"><i class="fas fa-keyboard"></i> Input Agent</div>
+                        <div class="agent-pill" id="agent-planning"><i class="fas fa-map"></i> Planning Agent</div>
+                        <div class="agent-pill" id="agent-recommendation"><i class="fas fa-thumbs-up"></i> Recs Agent</div>
+                        <div class="agent-pill" id="agent-budget"><i class="fas fa-wallet"></i> Budget Agent</div>
+                        <div class="agent-pill" id="agent-decision"><i class="fas fa-check-circle"></i> Decision Agent</div>
+                    </div>
+                </section>
+
+                <!-- Agent Console (New) -->
+                <section class="card agent-console-card">
+                    <div class="console-header">
+                        <div class="console-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="console-title">Agent Execution Console</div>
+                    </div>
+                    <div id="agentConsole" class="agent-console">
+                        <div class="console-line system">Waiting for user input...</div>
+                    </div>
+                </section>
+
+                <!-- Results Section -->
+                <div id="resultsArea" class="results-area hidden">
+                    <div class="results-header">
+                        <div class="trip-summary-card card">
+                            <div class="trip-badge" id="tripClassification">Well Planned</div>
+                            <h3 id="resultTripTitle">Trip to Paris</h3>
+                            <div class="trip-stats">
+                                <span><i class="fas fa-clock"></i> <span id="resDuration">3</span> Days</span>
+                                <span><i class="fas fa-wallet"></i> $<span id="resBudget">1500</span></span>
+                                <span><i class="fas fa-tag"></i> <span id="resType">Luxury</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="budget-status-card card" id="budgetStatusCard">
+                            <div class="status-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="status-info">
+                                <h4 id="budgetStatusTitle">Sufficient Budget</h4>
+                                <p id="budgetStatusDesc">Your budget is well-aligned with your travel style.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="itinerary-grid">
+                        <!-- Day 1 -->
+                        <div class="itinerary-card card" id="day1Card">
+                            <div class="day-badge">Day 1</div>
+                            <h4>Sightseeing & Orientation</h4>
+                            <ul class="activity-list" id="day1List">
+                                <!-- JS Injected -->
+                            </ul>
+                        </div>
+                        <!-- Day 2 -->
+                        <div class="itinerary-card card" id="day2Card">
+                            <div class="day-badge">Day 2</div>
+                            <h4>Food & Culture</h4>
+                            <ul class="activity-list" id="day2List">
+                                <!-- JS Injected -->
+                            </ul>
+                        </div>
+                        <!-- Day 3 -->
+                        <div class="itinerary-card card" id="day3Card">
+                            <div class="day-badge">Day 3</div>
+                            <h4>Leisure & Hidden Gems</h4>
+                            <ul class="activity-list" id="day3List">
+                                <!-- JS Injected -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="recommendations-section card">
+                        <h3><i class="fas fa-star"></i> Agent Recommendations</h3>
+                        <div class="recs-grid">
+                            <div class="rec-group">
+                                <h5>Places to Visit</h5>
+                                <ul id="placesRecs"></ul>
+                            </div>
+                            <div class="rec-group">
+                                <h5>Food Spots</h5>
+                                <ul id="foodRecs"></ul>
+                            </div>
+                            <div class="rec-group">
+                                <h5>Top Activities</h5>
+                                <ul id="activitiesRecs"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state card">
+                    <img src="https://illustrations.popsy.co/blue/traveling.svg" alt="Start Planning" class="empty-img">
+                    <h3>No Trip Planned Yet</h3>
+                    <p>Enter your details above to start your AI-powered journey.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i class="fas fa-info-circle"></i>
+        <span id="toastMsg">Agent processing complete!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
